@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Poções e Soluções</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Administração da Loja</h1>
+        <p><a href="index.html" style="color:#aaa;">Voltar para a Loja</a></p>
+    </header>
+
+    <section>
+        <h2>Cadastrar Nova Poção</h2>
+        <form id="formPocao">
+            <input type="text" id="nome" placeholder="Nome da Poção" required>
+            <textarea id="descricao" placeholder="Descrição" required></textarea>
+            <input type="text" id="imagem" placeholder="Caminho ou URL da Imagem" required> <input type="number" id="preco" placeholder="Valor em moedas" required>
+            <button type="submit">Cadastrar</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>Poções Cadastradas</h2>
+        <div id="listaAdmin" class="grid"></div>
+    </section>
+
+    <script>
+        const form = document.getElementById('formPocao');
+        const API_URL = 'http://localhost:3001/pocoes';
+
+        function carregarPocoes() {
+            fetch(API_URL).then(res => res.json()).then(pocoes => {
+                const container = document.getElementById('listaAdmin');
+                container.innerHTML = '';
+                pocoes.forEach(p => {
+                    container.innerHTML += `
+                        <div class="card">
+                            <h3>${p.nome}</h3>
+                            <button onclick="removerPocao(${p.id})">Remover</button> </div>
+                    `;
+                });
+            });
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const novaPocao = {
+                nome: document.getElementById('nome').value,
+                descricao: document.getElementById('descricao').value,
+                imagem: document.getElementById('imagem').value,
+                preco: document.getElementById('preco').value
+            };
+            
+            await fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(novaPocao)
+            });
+            form.reset();
+            carregarPocoes();
+        });
+
+        async function removerPocao(id) {
+            await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
+            carregarPocoes();
+        }
+
+        carregarPocoes();
+    </script>
+</body>
+</html>

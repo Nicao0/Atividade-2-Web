@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Poções e Soluções</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Poções e Soluções</h1>
+        <p>Sua loja de confiança no Beco da Última Saída, administrada por Anna Innabelle Merigold.</p> </header>
+
+    <section id="historico">
+        <h2>Nossa História</h2>
+        <p>Criada em 1867, fornecemos as melhores misturas e elixires mágicos. Após a pandemia, nos reinventamos digitalmente!</p> </section>
+
+    <section>
+        <h2>Produtos Disponíveis</h2>
+        <div id="produtos" class="grid"></div>
+    </section>
+
+    <footer>
+        <p>Contato: merigold@becoultimasaida.com | Beco da Última Saída, Loja 42</p> <p><a href="admin.html" style="color:#aaa;">Área de Administração</a></p>
+    </footer>
+
+    <script>
+        // Recupera dados via AJAX 
+        fetch('http://localhost:3001/pocoes')
+            .then(res => res.json())
+            .then(pocoes => {
+                const container = document.getElementById('produtos');
+                pocoes.forEach(p => {
+                    container.innerHTML += `
+                        <div class="card">
+                            <img src="${p.imagem}" alt="${p.nome}">
+                            <h3>${p.nome}</h3>
+                            <p>${p.descricao}</p>
+                            <p><strong>Preço:</strong> ${p.preco} moedas</p>
+                            <button>Comprar</button> </div>
+                    `;
+                });
+            });
+    </script>
+</body>
+</html>
